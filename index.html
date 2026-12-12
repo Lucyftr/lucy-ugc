@@ -468,7 +468,7 @@
 /* ---- grilles --------------------------------------------------------- */
 
 .lf-grid { display: grid; gap: var(--space-4); }
-.lf-grid--videos { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.lf-grid--videos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .lf-grid--photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .lf-grid--deux { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
 
@@ -1192,12 +1192,14 @@ body { margin: 0; background: var(--surface-000); }
     vLoly:    "media/secrets-de-loly.mp4",
     vPurina:  "media/purina-one.mp4",
     vAroma:   "media/aromazone.mp4",
+    vGreen:   "media/this-green.mp4",
     aBulk:    "media/bulk.jpg",
     aTeveo:   "media/teveo.jpg",
     aPino:    "media/pinofit.jpg",
     aLoly:    "media/secrets-de-loly.jpg",
     aPurina:  "media/purina-one.jpg",
-    aAroma:   "media/aromazone.jpg"
+    aAroma:   "media/aromazone.jpg",
+    aGreen:   "media/this-green.jpg"
   };
 
   var T = {
@@ -1220,14 +1222,15 @@ body { margin: 0; background: var(--surface-000); }
       portfolioSur: "Portfolio",
       videosTitre: "Mes vidéos",
       videosSerif: "créations UGC",
-      videosLead: "Cinq créations personnelles et une collaboration avec Aroma-Zone, tournées et montées par mes soins.\nCliquez pour lancer la lecture : rien ne démarre tout seul.",
+      videosLead: "Cinq créations personnelles et deux collaborations, avec Aroma-Zone et This Green, tournées et montées par mes soins.\nCliquez pour lancer la lecture : rien ne démarre tout seul.",
       videos: [
         "Bulk · démonstration produit · voix in · 23 s",
         "Teveo · legging · voix in · 23 s",
         "Pinofit · rouleau de massage · voix in · 24 s",
         "Les Secrets de Loly · routine cheveux · 23 s",
         "Purina One · contenu animalier · 22 s",
-        "Aroma-Zone · unboxing soin et collagène · 20 s"
+        "Aroma-Zone · unboxing soin et collagène · 20 s",
+        "This Green · coffret cheveux bouclés · 27 s"
       ],
       perso: "Création personnelle",
       collab: "Collaboration",
@@ -1292,14 +1295,15 @@ body { margin: 0; background: var(--surface-000); }
       portfolioSur: "Portfolio",
       videosTitre: "Meine Videos",
       videosSerif: "UGC-Kreationen",
-      videosLead: "Fünf eigene Produktionen und eine Kooperation mit Aroma-Zone, von mir gedreht und geschnitten.\nZum Abspielen klicken : nichts startet von allein.",
+      videosLead: "Fünf eigene Produktionen und zwei Kooperationen, mit Aroma-Zone und This Green, von mir gedreht und geschnitten.\nZum Abspielen klicken : nichts startet von allein.",
       videos: [
         "Bulk · Produktdemo · Sprecherin im Bild · 23 s",
         "Teveo · Leggings · Sprecherin im Bild · 23 s",
         "Pinofit · Massagerolle · Sprecherin im Bild · 24 s",
         "Les Secrets de Loly · Lockenroutine · 23 s",
         "Purina One · Tier-Content · 22 s",
-        "Aroma-Zone · Unboxing Pflege und Kollagen · 20 s"
+        "Aroma-Zone · Unboxing Pflege und Kollagen · 20 s",
+        "This Green · Lockenpflege-Set · 27 s"
       ],
       perso: "Eigene Produktion",
       collab: "Kooperation",
@@ -1434,12 +1438,12 @@ body { margin: 0; background: var(--surface-000); }
     var gv = el("div", "lf-grid lf-grid--videos");
     var srcs = [
       [MEDIA.vBulk, MEDIA.aBulk], [MEDIA.vTeveo, MEDIA.aTeveo], [MEDIA.vPino, MEDIA.aPino],
-      [MEDIA.vLoly, MEDIA.aLoly], [MEDIA.vPurina, MEDIA.aPurina], [MEDIA.vAroma, MEDIA.aAroma]
+      [MEDIA.vLoly, MEDIA.aLoly], [MEDIA.vPurina, MEDIA.aPurina], [MEDIA.vAroma, MEDIA.aAroma], [MEDIA.vGreen, MEDIA.aGreen]
     ];
     t.videos.forEach(function (legende, i) {
       gv.appendChild(reveal(L.VideoCard({
         src: srcs[i][0], poster: srcs[i][1], cadre: "telephone",
-        contexte: srcs[i][0] === MEDIA.vAroma ? t.collab : t.perso, legende: legende
+        contexte: (srcs[i][0] === MEDIA.vAroma || srcs[i][0] === MEDIA.vGreen) ? t.collab : t.perso, legende: legende
       })));
     });
     vd.shell.appendChild(gv);
