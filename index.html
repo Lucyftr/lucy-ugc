@@ -1193,13 +1193,17 @@ body { margin: 0; background: var(--surface-000); }
     vPurina:  "media/purina-one.mp4",
     vAroma:   "media/aromazone.mp4",
     vGreen:   "media/this-green.mp4",
+    vLxirKine:   "media/lxir-kine.mp4",
+    vLxirSwitch: "media/lxir-switch.mp4",
     aBulk:    "media/bulk.jpg",
     aTeveo:   "media/teveo.jpg",
     aPino:    "media/pinofit.jpg",
     aLoly:    "media/secrets-de-loly.jpg",
     aPurina:  "media/purina-one.jpg",
     aAroma:   "media/aromazone.jpg",
-    aGreen:   "media/this-green.jpg"
+    aGreen:   "media/this-green.jpg",
+    aLxirKine:   "media/lxir-kine.jpg",
+    aLxirSwitch: "media/lxir-switch.jpg"
   };
 
   var T = {
@@ -1222,15 +1226,17 @@ body { margin: 0; background: var(--surface-000); }
       portfolioSur: "Portfolio",
       videosTitre: "Mes vidéos",
       videosSerif: "créations UGC",
-      videosLead: "Cinq créations personnelles et deux collaborations, avec Aroma-Zone et This Green, tournées et montées par mes soins.\nCliquez pour lancer la lecture : rien ne démarre tout seul.",
+      videosLead: "Trois collaborations, avec Lxir, Aroma-Zone et This Green, puis cinq créations personnelles, tournées et montées par mes soins.\nPour Lxir, deux accroches différentes pour un même produit.\nCliquez pour lancer la lecture : rien ne démarre tout seul.",
       videos: [
+        "Lxir · collagène pêche · accroche 1 : la routine d'une kiné powerlifteuse · 46 s",
+        "Lxir · collagène pêche · accroche 2 : j'ai remplacé mon collagène marin · 48 s",
+        "Aroma-Zone · unboxing soin et collagène · 20 s",
+        "This Green · coffret cheveux bouclés · 27 s",
         "Bulk · démonstration produit · voix in · 23 s",
         "Teveo · legging · voix in · 23 s",
         "Pinofit · rouleau de massage · voix in · 24 s",
         "Les Secrets de Loly · routine cheveux · 23 s",
-        "Purina One · contenu animalier · 22 s",
-        "Aroma-Zone · unboxing soin et collagène · 20 s",
-        "This Green · coffret cheveux bouclés · 27 s"
+        "Purina One · contenu animalier · 22 s"
       ],
       perso: "Création personnelle",
       collab: "Collaboration",
@@ -1295,15 +1301,17 @@ body { margin: 0; background: var(--surface-000); }
       portfolioSur: "Portfolio",
       videosTitre: "Meine Videos",
       videosSerif: "UGC-Kreationen",
-      videosLead: "Fünf eigene Produktionen und zwei Kooperationen, mit Aroma-Zone und This Green, von mir gedreht und geschnitten.\nZum Abspielen klicken : nichts startet von allein.",
+      videosLead: "Drei Kooperationen, mit Lxir, Aroma-Zone und This Green, dazu fünf eigene Produktionen, von mir gedreht und geschnitten.\nFür Lxir zwei verschiedene Hooks für dasselbe Produkt.\nZum Abspielen klicken : nichts startet von allein.",
       videos: [
+        "Lxir · Pfirsich-Kollagen · Hook 1 : die Routine einer Physio-Powerlifterin · 46 s",
+        "Lxir · Pfirsich-Kollagen · Hook 2 : Ich habe mein Meereskollagen ersetzt · 48 s",
+        "Aroma-Zone · Unboxing Pflege und Kollagen · 20 s",
+        "This Green · Lockenpflege-Set · 27 s",
         "Bulk · Produktdemo · Sprecherin im Bild · 23 s",
         "Teveo · Leggings · Sprecherin im Bild · 23 s",
         "Pinofit · Massagerolle · Sprecherin im Bild · 24 s",
         "Les Secrets de Loly · Lockenroutine · 23 s",
-        "Purina One · Tier-Content · 22 s",
-        "Aroma-Zone · Unboxing Pflege und Kollagen · 20 s",
-        "This Green · Lockenpflege-Set · 27 s"
+        "Purina One · Tier-Content · 22 s"
       ],
       perso: "Eigene Produktion",
       collab: "Kooperation",
@@ -1437,13 +1445,16 @@ body { margin: 0; background: var(--surface-000); }
     vd.shell.appendChild(reveal(L.SectionHead({ surtitre: t.portfolioSur, titre: t.videosTitre, serif: t.videosSerif, lead: t.videosLead })));
     var gv = el("div", "lf-grid lf-grid--videos");
     var srcs = [
+      [MEDIA.vLxirKine, MEDIA.aLxirKine], [MEDIA.vLxirSwitch, MEDIA.aLxirSwitch],
+      [MEDIA.vAroma, MEDIA.aAroma], [MEDIA.vGreen, MEDIA.aGreen],
       [MEDIA.vBulk, MEDIA.aBulk], [MEDIA.vTeveo, MEDIA.aTeveo], [MEDIA.vPino, MEDIA.aPino],
-      [MEDIA.vLoly, MEDIA.aLoly], [MEDIA.vPurina, MEDIA.aPurina], [MEDIA.vAroma, MEDIA.aAroma], [MEDIA.vGreen, MEDIA.aGreen]
+      [MEDIA.vLoly, MEDIA.aLoly], [MEDIA.vPurina, MEDIA.aPurina]
     ];
+    var collabs = [MEDIA.vLxirKine, MEDIA.vLxirSwitch, MEDIA.vAroma, MEDIA.vGreen];
     t.videos.forEach(function (legende, i) {
       gv.appendChild(reveal(L.VideoCard({
         src: srcs[i][0], poster: srcs[i][1], cadre: "telephone",
-        contexte: (srcs[i][0] === MEDIA.vAroma || srcs[i][0] === MEDIA.vGreen) ? t.collab : t.perso, legende: legende
+        contexte: collabs.indexOf(srcs[i][0]) !== -1 ? t.collab : t.perso, legende: legende
       })));
     });
     vd.shell.appendChild(gv);
