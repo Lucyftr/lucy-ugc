@@ -1195,6 +1195,7 @@ body { margin: 0; background: var(--surface-000); }
     vGreen:   "media/this-green.mp4",
     vLxirKine:   "media/lxir-kine.mp4",
     vLxirSwitch: "media/lxir-switch.mp4",
+    vCurly:   "media/curly-secret.mp4",
     aBulk:    "media/bulk.jpg",
     aTeveo:   "media/teveo.jpg",
     aPino:    "media/pinofit.jpg",
@@ -1203,7 +1204,8 @@ body { margin: 0; background: var(--surface-000); }
     aAroma:   "media/aromazone.jpg",
     aGreen:   "media/this-green.jpg",
     aLxirKine:   "media/lxir-kine.jpg",
-    aLxirSwitch: "media/lxir-switch.jpg"
+    aLxirSwitch: "media/lxir-switch.jpg",
+    aCurly:   "media/curly-secret.jpg"
   };
 
   var T = {
@@ -1226,10 +1228,11 @@ body { margin: 0; background: var(--surface-000); }
       portfolioSur: "Portfolio",
       videosTitre: "Mes vidéos",
       videosSerif: "créations UGC",
-      videosLead: "Trois collaborations, avec Lxir, Aroma-Zone et This Green, puis cinq créations personnelles, tournées et montées par mes soins.\nPour Lxir, deux accroches différentes pour un même produit.\nCliquez pour lancer la lecture : rien ne démarre tout seul.",
+      videosLead: "Quatre collaborations, avec Lxir, Curly Secret, Aroma-Zone et This Green, puis cinq créations personnelles, tournées et montées par mes soins.\nPour Lxir, deux accroches différentes pour un même produit.\nCliquez pour lancer la lecture : rien ne démarre tout seul.",
       videos: [
         "Lxir · collagène pêche · accroche 1 : la routine d'une kiné powerlifteuse · 46 s",
         "Lxir · collagène pêche · accroche 2 : j'ai remplacé mon collagène marin · 48 s",
+        "Curly Secret · routine cheveux bouclés express · 39 s",
         "Aroma-Zone · unboxing soin et collagène · 20 s",
         "This Green · coffret cheveux bouclés · 27 s",
         "Bulk · démonstration produit · voix in · 23 s",
@@ -1301,10 +1304,11 @@ body { margin: 0; background: var(--surface-000); }
       portfolioSur: "Portfolio",
       videosTitre: "Meine Videos",
       videosSerif: "UGC-Kreationen",
-      videosLead: "Drei Kooperationen, mit Lxir, Aroma-Zone und This Green, dazu fünf eigene Produktionen, von mir gedreht und geschnitten.\nFür Lxir zwei verschiedene Hooks für dasselbe Produkt.\nZum Abspielen klicken : nichts startet von allein.",
+      videosLead: "Vier Kooperationen, mit Lxir, Curly Secret, Aroma-Zone und This Green, dazu fünf eigene Produktionen, von mir gedreht und geschnitten.\nFür Lxir zwei verschiedene Hooks für dasselbe Produkt.\nZum Abspielen klicken : nichts startet von allein.",
       videos: [
         "Lxir · Pfirsich-Kollagen · Hook 1 : die Routine einer Physio-Powerlifterin · 46 s",
         "Lxir · Pfirsich-Kollagen · Hook 2 : Ich habe mein Meereskollagen ersetzt · 48 s",
+        "Curly Secret · schnelle Lockenroutine · 39 s",
         "Aroma-Zone · Unboxing Pflege und Kollagen · 20 s",
         "This Green · Lockenpflege-Set · 27 s",
         "Bulk · Produktdemo · Sprecherin im Bild · 23 s",
@@ -1446,11 +1450,11 @@ body { margin: 0; background: var(--surface-000); }
     var gv = el("div", "lf-grid lf-grid--videos");
     var srcs = [
       [MEDIA.vLxirKine, MEDIA.aLxirKine], [MEDIA.vLxirSwitch, MEDIA.aLxirSwitch],
-      [MEDIA.vAroma, MEDIA.aAroma], [MEDIA.vGreen, MEDIA.aGreen],
+      [MEDIA.vCurly, MEDIA.aCurly], [MEDIA.vAroma, MEDIA.aAroma], [MEDIA.vGreen, MEDIA.aGreen],
       [MEDIA.vBulk, MEDIA.aBulk], [MEDIA.vTeveo, MEDIA.aTeveo], [MEDIA.vPino, MEDIA.aPino],
       [MEDIA.vLoly, MEDIA.aLoly], [MEDIA.vPurina, MEDIA.aPurina]
     ];
-    var collabs = [MEDIA.vLxirKine, MEDIA.vLxirSwitch, MEDIA.vAroma, MEDIA.vGreen];
+    var collabs = [MEDIA.vLxirKine, MEDIA.vLxirSwitch, MEDIA.vCurly, MEDIA.vAroma, MEDIA.vGreen];
     t.videos.forEach(function (legende, i) {
       gv.appendChild(reveal(L.VideoCard({
         src: srcs[i][0], poster: srcs[i][1], cadre: "telephone",
